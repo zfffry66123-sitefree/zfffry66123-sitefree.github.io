@@ -1,35 +1,65 @@
+```html
 <!doctype html>
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="联系页面示例。" />
-    <title>联系 | Vite 多页面项目</title>
+    <meta name="description" content="欢迎联系我们，了解更多信息、咨询相关问题或提出建议。" />
+    <title>联系我们</title>
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="./index.html">项目示例</a>
+      <a class="brand" href="./index.html">首页</a>
       <nav aria-label="主导航">
         <a href="./index.html">首页</a>
-        <a href="./about.html">关于</a>
-        <a href="./contact.html" aria-current="page">联系</a>
+        <a href="./about.html">关于我们</a>
+        <a href="./contact.html" aria-current="page">联系我们</a>
       </nav>
     </header>
 
     <main class="container">
-      <p class="eyebrow">Contact</p>
-      <h1>联系页面</h1>
-      <p>这是第三个独立 HTML 页面。此示例表单仅演示前端交互，不会发送数据到服务器。</p>
+      <section class="contact-intro">
+        <p class="eyebrow">CONTACT US</p>
+        <h1>联系我们</h1>
+        <p>
+          感谢您访问我们的网站！ 如果您有任何疑问、意见或合作想法， 欢迎通过以下方式与我们取得联系。
+          我们期待听到您的声音。
+        </p>
+      </section>
 
-      <form id="contact-form" class="contact-form">
-        <label for="name">称呼</label>
-        <input id="name" name="name" type="text" autocomplete="name" required />
-        <button type="submit">提交示例</button>
-      </form>
-      <p id="contact-status" class="status" role="status" aria-live="polite"></p>
+      <section class="contact-info">
+        <h2>联系方式</h2>
+
+        <div class="contact-item">
+          <h3>电子邮件</h3>
+          <p>如需咨询或反馈，请发送邮件与我们联系。</p>
+          <a href="mailto:your-email@example.com"> your-email@example.com </a>
+        </div>
+
+        <div class="contact-item">
+          <h3>意见与建议</h3>
+          <p>如果您在使用网站的过程中发现问题， 或有改进建议，欢迎向我们反馈。</p>
+        </div>
+
+        <div class="contact-item">
+          <h3>合作与交流</h3>
+          <p>如果您对合作、内容交流或其他事项感兴趣， 欢迎通过电子邮件与我们联系。</p>
+        </div>
+      </section>
+
+      <section class="contact-message">
+        <h2>感谢您的关注</h2>
+        <p>
+          您的每一份支持和建议，都是我们持续改进的动力。
+          希望这个网站能够为您带来有价值的信息和良好的体验。
+        </p>
+        <a href="./index.html">返回首页</a>
+      </section>
     </main>
 
-    <footer class="site-footer">静态页面不包含后端表单处理。</footer>
-    <script type="module" src="./src/scripts/contact.ts"></script>
+    <footer class="site-footer">
+      <p>感谢您的访问，期待与您交流。</p>
+    </footer>
   </body>
 </html>
+```
