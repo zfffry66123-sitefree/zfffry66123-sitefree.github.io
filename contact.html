@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="联系页面示例。" />
+    <title>联系 | Vite 多页面项目</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./index.html">项目示例</a>
+      <nav aria-label="主导航">
+        <a href="./index.html">首页</a>
+        <a href="./about.html">关于</a>
+        <a href="./contact.html" aria-current="page">联系</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <p class="eyebrow">Contact</p>
+      <h1>联系页面</h1>
+      <p>这是第三个独立 HTML 页面。此示例表单仅演示前端交互，不会发送数据到服务器。</p>
+
+      <form id="contact-form" class="contact-form">
+        <label for="name">称呼</label>
+        <input id="name" name="name" type="text" autocomplete="name" required />
+        <button type="submit">提交示例</button>
+      </form>
+      <p id="contact-status" class="status" role="status" aria-live="polite"></p>
+    </main>
+
+    <footer class="site-footer">静态页面不包含后端表单处理。</footer>
+    <script type="module" src="./src/scripts/contact.ts"></script>
+  </body>
+</html>
