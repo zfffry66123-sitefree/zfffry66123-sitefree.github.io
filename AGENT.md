@@ -231,10 +231,66 @@ Git 提交前只检查当前暂存区中的文件。
 4. 执行 `pnpm build`。
 5. 检查所有 HTML 页面是否正确输出。
 6. 检查 GitHub Pages 资源路径。
+7. 需要提交时，按「十三、Git 提交规范」书写提交信息，并保持一次提交只做一件事。
 
 无法执行的检查必须明确说明原因，不得声称已经通过。
 
-## 十三、核心原则
+## 十三、Git 提交规范
+
+提交信息遵循 [Conventional Commits 1.0.0](https://www.conventionalcommits.org/zh-hans/v1.0.0/)。
+
+### 消息格式
+
+```text
+<type>(<scope>): <subject>
+
+<body>
+
+<footer>
+```
+
+- `type` 必填，使用下表中的英文类型。
+- `scope` 可选，使用小写英文，表示受影响的模块，例如 `build`、`pages`、`ci`。
+- `subject` 必填，使用中文祈使句，说明这次提交做了什么；不以句号结尾，建议不超过 50 个字符。
+- `body` 可选，空一行后书写，说明原因、影响范围和必要背景。
+- `footer` 可选，用于 `BREAKING CHANGE:` 或关联 issue，例如 `Closes #12`。
+
+标题行示例：
+
+```text
+fix(build): 将全部 HTML 页面纳入生产构建入口
+```
+
+### type
+
+| type     | 用途                               |
+| -------- | ---------------------------------- |
+| feat     | 新增功能                           |
+| fix      | 修复缺陷                           |
+| docs     | 只修改文档                         |
+| style    | 只调整格式，不改变逻辑             |
+| refactor | 重构，不改变外部行为               |
+| perf     | 性能优化                           |
+| test     | 新增或修改测试                     |
+| build    | 构建系统或依赖变更                 |
+| ci       | CI 与部署流程变更                  |
+| chore    | 杂项维护，不影响业务代码和构建逻辑 |
+| revert   | 回退某次提交                       |
+
+不破坏兼容的构建配置修复使用 `fix`。仅当变更的重点是构建工具或依赖本身时使用 `build`。
+
+### 提交约束
+
+1. 一次提交只做一件事，不把无关修改放进同一次提交。
+2. 提交前通过 Husky 与 lint-staged，不使用 `--no-verify` 绕过检查。
+3. 不提交 `node_modules/`、`dist/`、密钥、凭据和本地环境文件。
+4. 不提交空提交。
+5. 已推送到远程的提交不使用 `git commit --amend` 改写，除非明确要求且确认可以安全改写。
+6. 不向 `main` 执行 force push。
+7. 新增或删除 HTML 页面时，页面文件与 `vite.config.ts` 的 `build.rollupOptions.input` 登记放在同一次提交。
+8. 破坏性变更必须在 footer 写明 `BREAKING CHANGE:`，并说明迁移方式。
+
+## 十四、核心原则
 
 - TypeScript 优先，严格类型检查。
 - pnpm 统一管理依赖。
